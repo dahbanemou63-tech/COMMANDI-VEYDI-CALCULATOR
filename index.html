@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>حاسبة النتائج المباشرة</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f0f2f5;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+
+        .calculator-box {
+            background: white;
+            padding: 40px;
+            border-radius: 25px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+            text-align: center;
+            width: 100%;
+            max-width: 400px;
+        }
+
+        h1 { color: #1a73e8; font-size: 22px; margin-bottom: 25px; }
+
+        input {
+            width: 100%;
+            padding: 15px;
+            border: 2px solid #e0e0e0;
+            border-radius: 12px;
+            font-size: 20px;
+            text-align: center;
+            outline: none;
+            transition: border-color 0.3s;
+            box-sizing: border-box;
+        }
+
+        input:focus { border-color: #1a73e8; }
+
+        .result-container {
+            margin-top: 30px;
+            padding: 20px;
+            background-color: #f8f9fa;
+            border-radius: 15px;
+            min-height: 80px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .label { font-size: 14px; color: #70757a; margin-bottom: 10px; }
+        
+        .final-result {
+            font-size: 42px;
+            font-weight: bold;
+            color: #1a73e8;
+            margin: 0;
+        }
+    </style>
+</head>
+<body>
+
+<div class="calculator-box">
+    <h1>أدخل الرقم المطلوب</h1>
+    <input type="number" id="inputNumber" placeholder="0" oninput="showFinalResult()">
+
+    <div class="result-container">
+        <p class="label">النتيجة النهائية</p>
+        <p id="output" class="final-result">--</p>
+    </div>
+</div>
+
+<script>
+    function showFinalResult() {
+        const input = document.getElementById('inputNumber');
+        const output = document.getElementById('output');
+        
+        if (input.value !== "") {
+            // المعادلة مخفية في الخلفية: الرقم مضروب في 40 زائد 60
+            const result = (parseFloat(input.value) * 40) + 60;
+            output.innerText = result;
+        } else {
+            output.innerText = "--";
+        }
+    }
+</script>
+
+</body>
+</html>
